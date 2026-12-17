@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fdf7ea" />
+    <script>
+      // Tema scelto (o quello del telefono) prima di disegnare la pagina: niente lampo chiaro col tema scuro.
+      try {
+        var a = JSON.parse(localStorage.getItem('nd-aspetto') || '{}');
+        var scuro = a.tema === 'scuro' || ((a.tema || 'auto') === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';
+        document.documentElement.dataset.densita = a.densita || 'normale';
+      } catch (e) {}
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="NutriDispensa" />
+    <link rel="apple-touch-icon" href="./icona-180.png" />
+    <link rel="icon" href="./icona.svg" type="image/svg+xml" />
+    <title>NutriDispensa</title>
+    <script type="module" crossorigin src="./assets/index-KgWwoMCU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-F5vprg2P.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
